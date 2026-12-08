@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  # Блокировка мерджа до попадания кода в main
+  pull_request:
+    branches: [main]
+  # Обязательный прогон при мердже / пуше в main
+  push:
+    branches: [main]
+  # Ручной запуск
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: Test (${{ matrix.config }})
+    runs-on: ubuntu-24.04
+
+    strategy:
+      fail-fast: false
+      matrix:
+        config: [debug, release, asan, tsan]
+
+    env:
+      CTEST_OUTPUT_ON_FAILURE: 1
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install GTest 1.14 and build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libgtest-dev \
+            libgmock-dev \
+            ninja-build
+
+      - name: Run ${{ matrix.config }} tests
+        run: make run-test-${{ matrix.config }}
+
+  # Единая итоговая проверка для Branch Protection / Rulesets
+  test-all:
+    name: test-all
+    runs-on: ubuntu-24.04
+    needs: test
+    if: always()
+
+    steps:
+      - name: Verify all test matrices passed
+        run: |
+          if [ "${{ needs.test.result }}" != "success" ]; then
+            echo "One or more test suites failed (result: ${{ needs.test.result }})."
+            exit 1
+          fi

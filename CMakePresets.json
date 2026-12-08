@@ -1,0 +1,184 @@
+{
+    "version": 6,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 25,
+        "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "base",
+            "hidden": true,
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "cacheVariables": {
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+            }
+        },
+        {
+            "name": "base-debug",
+            "hidden": true,
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "ASYNC_LOGGER_WERROR": "ON"
+            }
+        },
+        {
+            "name": "base-release",
+            "hidden": true,
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "ASYNC_LOGGER_WERROR": "OFF"
+            }
+        },
+        {
+            "name": "build_debug",
+            "displayName": "Library Debug",
+            "inherits": "base-debug",
+            "cacheVariables": {
+                "ASYNC_LOGGER_BUILD_TESTS": "OFF",
+                "ASYNC_LOGGER_BUILD_SANDBOX": "OFF"
+            }
+        },
+        {
+            "name": "build_release",
+            "displayName": "Library Release",
+            "inherits": "base-release",
+            "cacheVariables": {
+                "ASYNC_LOGGER_BUILD_TESTS": "OFF",
+                "ASYNC_LOGGER_BUILD_SANDBOX": "OFF"
+            }
+        },
+        {
+            "name": "sandbox_debug",
+            "displayName": "Sandbox Debug",
+            "inherits": "base-debug",
+            "cacheVariables": {
+                "ASYNC_LOGGER_BUILD_TESTS": "OFF",
+                "ASYNC_LOGGER_BUILD_SANDBOX": "ON"
+            }
+        },
+        {
+            "name": "sandbox_release",
+            "displayName": "Sandbox Release",
+            "inherits": "base-release",
+            "cacheVariables": {
+                "ASYNC_LOGGER_BUILD_TESTS": "OFF",
+                "ASYNC_LOGGER_BUILD_SANDBOX": "ON"
+            }
+        },
+        {
+            "name": "test_debug",
+            "displayName": "Tests Debug",
+            "inherits": "base-debug",
+            "cacheVariables": {
+                "ASYNC_LOGGER_BUILD_TESTS": "ON",
+                "ASYNC_LOGGER_BUILD_SANDBOX": "OFF"
+            }
+        },
+        {
+            "name": "test_release",
+            "displayName": "Tests Release",
+            "inherits": "base-release",
+            "cacheVariables": {
+                "ASYNC_LOGGER_BUILD_TESTS": "ON",
+                "ASYNC_LOGGER_BUILD_SANDBOX": "OFF"
+            }
+        },
+        {
+            "name": "test_asan_ubsan",
+            "displayName": "Tests ASan + UBSan",
+            "inherits": "base-debug",
+            "cacheVariables": {
+                "ASYNC_LOGGER_BUILD_TESTS": "ON",
+                "ASYNC_LOGGER_BUILD_SANDBOX": "OFF",
+                "CMAKE_CXX_FLAGS": "-fsanitize=address,undefined -fno-omit-frame-pointer",
+                "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=address,undefined",
+                "CMAKE_SHARED_LINKER_FLAGS": "-fsanitize=address,undefined"
+            }
+        },
+        {
+            "name": "test_tsan",
+            "displayName": "Tests TSan",
+            "inherits": "base-debug",
+            "cacheVariables": {
+                "ASYNC_LOGGER_BUILD_TESTS": "ON",
+                "ASYNC_LOGGER_BUILD_SANDBOX": "OFF",
+                "CMAKE_CXX_FLAGS": "-fsanitize=thread -fno-omit-frame-pointer",
+                "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=thread",
+                "CMAKE_SHARED_LINKER_FLAGS": "-fsanitize=thread"
+            }
+        }
+    ],
+    "buildPresets": [
+        { "name": "build_debug", "configurePreset": "build_debug" },
+        { "name": "build_release", "configurePreset": "build_release" },
+        { "name": "sandbox_debug", "configurePreset": "sandbox_debug" },
+        { "name": "sandbox_release", "configurePreset": "sandbox_release" },
+        { "name": "test_debug", "configurePreset": "test_debug" },
+        { "name": "test_release", "configurePreset": "test_release" },
+        { "name": "test_asan_ubsan", "configurePreset": "test_asan_ubsan" },
+        { "name": "test_tsan", "configurePreset": "test_tsan" }
+    ],
+    "testPresets": [
+        {
+            "name": "test_debug",
+            "configurePreset": "test_debug",
+            "output": { "outputOnFailure": true },
+            "execution": { "noTestsAction": "error" }
+        },
+        {
+            "name": "test_release",
+            "configurePreset": "test_release",
+            "output": { "outputOnFailure": true },
+            "execution": { "noTestsAction": "error" }
+        },
+        {
+            "name": "test_asan_ubsan",
+            "configurePreset": "test_asan_ubsan",
+            "output": { "outputOnFailure": true },
+            "execution": { "noTestsAction": "error" }
+        },
+        {
+            "name": "test_tsan",
+            "configurePreset": "test_tsan",
+            "output": { "outputOnFailure": true },
+            "execution": { "noTestsAction": "error" }
+        }
+    ],
+    "workflowPresets": [
+        {
+            "name": "test_debug",
+            "steps": [
+                { "type": "configure", "name": "test_debug" },
+                { "type": "build", "name": "test_debug" },
+                { "type": "test", "name": "test_debug" }
+            ]
+        },
+        {
+            "name": "test_release",
+            "steps": [
+                { "type": "configure", "name": "test_release" },
+                { "type": "build", "name": "test_release" },
+                { "type": "test", "name": "test_release" }
+            ]
+        },
+        {
+            "name": "test_asan_ubsan",
+            "steps": [
+                { "type": "configure", "name": "test_asan_ubsan" },
+                { "type": "build", "name": "test_asan_ubsan" },
+                { "type": "test", "name": "test_asan_ubsan" }
+            ]
+        },
+        {
+            "name": "test_tsan",
+            "steps": [
+                { "type": "configure", "name": "test_tsan" },
+                { "type": "build", "name": "test_tsan" },
+                { "type": "test", "name": "test_tsan" }
+            ]
+        }
+    ]
+}
