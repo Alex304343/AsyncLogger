@@ -63,3 +63,8 @@ if(ASYNC_LOGGER_BUILD_TESTS)
     enable_testing()
     add_subdirectory(tests)
 endif()
+
+option(ASYNC_LOGGER_BUILD_SANDBOX "Build async_logger main" ${PROJECT_IS_TOP_LEVEL})
+if(ASYNC_LOGGER_BUILD_SANDBOX)
+    add_subdirectory(sandbox)
+endif()
