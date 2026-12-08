@@ -1,4 +1,7 @@
 add_executable(async_logger_tests
+    log_level_tests.cpp
+    message_tests.cpp
+    log_tests.cpp
     queue_tests.cpp 
 )
 
