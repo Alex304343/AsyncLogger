@@ -1,5 +1,5 @@
 add_executable(async_logger_tests
-    .cpp 
+    queue_tests.cpp 
 )
 
 set_target_properties(async_logger_tests PROPERTIES

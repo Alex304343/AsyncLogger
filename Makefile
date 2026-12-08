@@ -57,7 +57,7 @@ build-test-asan:
 
 build-test-tsan:
 	cmake --preset test_tsan
-	cmake --build --preset test_tsan --target async_logger_tests -j
+	setarch x86_64 -R cmake --build --preset test_tsan --target async_logger_tests -j
 
 run-test-debug: build-test-debug
 	ctest --preset test_debug
@@ -69,7 +69,7 @@ run-test-asan: build-test-asan
 	ctest --preset test_asan_ubsan
 
 run-test-tsan: build-test-tsan
-	ctest --preset test_tsan
+	setarch x86_64 -R ctest --preset test_tsan
 
 test-all: run-test-debug run-test-release run-test-asan run-test-tsan
 
