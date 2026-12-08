@@ -48,7 +48,10 @@ target_link_libraries(async_logger
     PRIVATE async_logger::warnings 
     PUBLIC Threads::Threads
 )
-target_sources(async_logger PRIVATE src/queue.cpp)
+target_sources(async_logger 
+    PRIVATE 
+        src/queue.cpp
+        src/formatter.cpp)
 target_include_directories(async_logger PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<INSTALL_INTERFACE:include>
