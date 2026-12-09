@@ -5,6 +5,8 @@ add_executable(async_logger_tests
     queue_tests.cpp 
     formatter_tests.cpp
     buffer_tests.cpp
+    sink_tests.cpp
+    console_sink_tests.cpp
 )
 
 set_target_properties(async_logger_tests PROPERTIES

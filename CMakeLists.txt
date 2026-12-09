@@ -52,7 +52,9 @@ target_sources(async_logger
     PRIVATE 
         src/queue.cpp
         src/formatter.cpp
-        src/buffer.cpp)
+        src/buffer.cpp
+        src/sink.cpp
+        src/console_sink.cpp)
 target_include_directories(async_logger PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<INSTALL_INTERFACE:include>
