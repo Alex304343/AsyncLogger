@@ -61,5 +61,5 @@ template class Queue<Message>;
 // Для тестов
 template class Queue<int>;
 template class Queue<std::string>;
-template class Queue<uint32_t>;
+template class Queue<std::uint32_t>;
 }  // namespace async_logger
